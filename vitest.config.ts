@@ -5,11 +5,15 @@ export default defineConfig({
     globals: false,
     environment: 'node',
     include: ['src/**/*.test.ts'],
-    pool: 'vmThreads',
+    // Child processes are the most robust pool in containers; worker/vm
+    // threads were observed to hang on startup.
+    pool: 'forks',
     poolOptions: {
-      vmThreads: {
-        isolate: false
-      }
-    }
-  }
+      forks: {
+        singleFork: true,
+      },
+    },
+    watch: false,
+    testTimeout: 10000,
+  },
 })
