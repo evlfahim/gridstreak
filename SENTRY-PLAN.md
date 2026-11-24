@@ -27,7 +27,7 @@ The core puzzle generation, validation, hint system, and streak logic are extrac
 ## Steps
 - [x] 1. Scaffold Vite + React + TypeScript project, install Tailwind, PWA, Vitest, and idb, then verify setup with `npm test`.
 - [x] 2. Define TypeScript interfaces for Grid, Rule, Puzzle, and GameState in `src/core/types.ts`.
-- [ ] 3. Implement a seeded PRNG and date-based puzzle generator in `src/core/generator.ts`, verified by `npm test`.
+- [x] 3. Implement a seeded PRNG and date-based puzzle generator in `src/core/generator.ts`, verified by `npm test`.
 - [ ] 4. Build the validation engine in `src/core/validator.ts` that checks moves against rules and solution, verified by `npm test`.
 - [ ] 5. Create the progressive hint system in `src/core/hints.ts` that adapts to difficulty and mistakes, verified by `npm test`.
 - [ ] 6. Implement streak tracking and heatmap data logic using IndexedDB in `src/core/streak.ts`, verified by `npm test`.
