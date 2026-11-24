@@ -5,7 +5,7 @@
  * and overall statistics.
  */
 
-import type { HeatmapCell, StreakDay, StreakStats } from '../core/streak.js';
+import type { HeatmapCell, StreakDay, StreakStats } from '@gridstreak/core';
 
 interface HeatmapModalProps {
   isOpen: boolean;

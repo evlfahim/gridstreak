@@ -15,7 +15,11 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "@gridstreak/core": ["./packages/gridstreak-core/src/index.ts"],
+      "@gridstreak/core/*": ["./packages/gridstreak-core/src/*"]
+    }
   },
   "include": ["src"]
 }

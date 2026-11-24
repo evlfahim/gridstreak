@@ -5,7 +5,7 @@
  * based on remaining hints and current mistake count.
  */
 
-import type { Hint } from '../core/types.js';
+import type { Hint } from '@gridstreak/core';
 
 interface HintButtonProps {
   onHint: () => void;

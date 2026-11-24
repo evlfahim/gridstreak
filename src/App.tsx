@@ -7,23 +7,20 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 
-import { generatePuzzle } from './core/generator.js';
 import {
+  generatePuzzle,
   applyMove,
   validateMove,
   checkRules,
   isSolved as checkIsSolved,
   isFailed as checkIsFailed,
-} from './core/validator.js';
-import {
   createHintState,
   getNextHint,
   advanceHint,
   applyHintReveal,
   getRemainingHints,
   getTotalHints,
-} from './core/hints.js';
-import {
+  getProgress,
   createStreakRecord,
   addStreakDay,
   saveStreakRecord,
@@ -32,16 +29,19 @@ import {
   getRecentDays,
   computeStats,
   getTodayISO,
-} from './core/streak.js';
+} from '@gridstreak/core';
 import type {
   CellValue,
   Difficulty,
   GameState,
   Grid,
   HintState,
-} from './core/types.js';
-import type { Hint } from './core/types.js';
-import type { StreakRecord, StreakDay, HeatmapCell, StreakStats } from './core/streak.js';
+  Hint,
+  StreakRecord,
+  StreakDay,
+  HeatmapCell,
+  StreakStats,
+} from '@gridstreak/core';
 
 import { GridComponent } from './components/Grid.js';
 import { RuleCards } from './components/RuleCards.js';
@@ -479,24 +479,4 @@ export default function App() {
       />
     </div>
   );
-}
-
-/**
- * Count the number of filled (non-null) non-fixed cells as a percentage.
- */
-function getProgress(grid: Grid): number {
-  let total = 0;
-  let filled = 0;
-  for (const row of grid.cells) {
-    for (const cell of row) {
-      if (!cell.isFixed) {
-        total++;
-        if (cell.value !== null) {
-          filled++;
-        }
-      }
-    }
-  }
-  if (total === 0) return 100;
-  return Math.round((filled / total) * 100);
 }

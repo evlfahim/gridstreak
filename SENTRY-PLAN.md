@@ -33,6 +33,6 @@ The core puzzle generation, validation, hint system, and streak logic are extrac
 - [x] 6. Implement streak tracking and heatmap data logic using IndexedDB in `src/core/streak.ts`, verified by `npm test`.
 - [x] 7. Develop React UI components for the grid, rule cards, hint button, and streak heatmap modal, then verify with `npm run build`.
 - [x] 8. Configure the PWA service worker for offline caching and background sync, verified by `npm run build && ls dist/sw.js`.
-- [ ] 9. Refactor the core engine into a standalone `@gridstreak/core` package with explicit barrel exports, verified by `npm test` in the package.
+- [x] 9. Refactor the core engine into a standalone `@gridstreak/core` package with explicit barrel exports, verified by `npm test` in the package.
 - [ ] 10. Update the main app to import from `@gridstreak/core` instead of local files, then verify functionality with `npm run dev`.
 - [ ] 11. Write the final `README.md` containing run instructions, feature breakdown, and step-by-step plugin conversion guide, verified by `cat README.md`.

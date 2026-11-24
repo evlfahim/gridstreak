@@ -5,8 +5,8 @@
  * for satisfied vs. unsatisfied rules.
  */
 
-import type { Rule } from '../core/types.js';
-import type { RuleCheckResult } from '../core/validator.js';
+import type { Rule } from '@gridstreak/core';
+import type { RuleCheckResult } from '@gridstreak/core';
 
 interface RuleCardsProps {
   rules: Rule[];

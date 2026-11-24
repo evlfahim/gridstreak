@@ -6,7 +6,7 @@
  * are shown as unchangeable. Revealed cells (from hints) are highlighted.
  */
 
-import type { Cell, Grid } from '../core/types.js';
+import type { Cell, Grid } from '@gridstreak/core';
 
 interface GridProps {
   grid: Grid;
