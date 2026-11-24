@@ -10,6 +10,9 @@ import { openDB, type IDBPDatabase } from 'idb';
 
 import type { Difficulty, StreakDay, StreakRecord } from './types.js';
 
+// Re-export types for consumers
+export type { StreakDay, StreakRecord } from './types.js';
+
 // ──────────────────────────────────────────────
 // IndexedDB Configuration
 // ──────────────────────────────────────────────
@@ -420,7 +423,7 @@ export interface StreakStats {
  */
 export function computeStats(
   record: StreakRecord,
-  today?: string,
+  _today?: string,
 ): StreakStats {
   const solvedDays = Object.values(record.history).filter(d => d.solved);
   const attemptedDays = Object.values(record.history);
@@ -483,7 +486,6 @@ export function getRecentDays(
   const refToday = today ?? getTodayISO();
   const todayDate = new Date(refToday + 'T00:00:00Z');
   const startDate = new Date(todayDate.getTime() - (days - 1) * 86_400_000);
-  const startDateStr = formatDate(startDate);
 
   const result: StreakDay[] = [];
   const current = new Date(startDate.getTime());
