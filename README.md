@@ -1,15 +1,31 @@
 # GridStreak
 
-> A browser-based daily logic puzzle game featuring date-seeded generation, adaptive difficulty, contextual hints, and a persistent streak system — all running offline with zero external dependencies.
+> A browser-based daily logic puzzle game with date-seeded generation, adaptive hints, and a persistent streak system — fully offline, zero external dependencies.
+
+## Screenshots
+
+| Desktop | Mobile |
+|---|---|
+| ![Desktop](docs/screenshots/desktop.png) | ![Mobile](docs/screenshots/mobile.png) |
+
+## Why GridStreak
+
+| Project | What it does | What's missing |
+|---|---|---|
+| **GridStreak** (this) | Daily logic puzzles with deterministic seeding, 3 difficulty tiers, progressive hints, streak heatmap, offline PWA | — |
+| [logic-looper](https://github.com/prathamsen2004/logic-looper) | Basic daily logic puzzle | No structured hint system, no difficulty tiers |
+| [daily-puzzle-logic-game](https://github.com/AryanMashalkar/daily-puzzle-logic-game) | Daily puzzle engine | No offline support, core and UI tightly coupled |
+| [daily-puzzle-with-streak-rewards](https://github.com/Balinti/daily-puzzle-with-streak-rewards) | Streak-based puzzle with rewards | Over-relies on paid services (Supabase, Stripe) |
+| [PuzzleVerse](https://github.com/atharvanavgire10/PuzzleVerse--Daily-Logic-Puzzle-Engine) | Daily puzzle engine | No deterministic daily seeding, basic generation only |
 
 ## Features
 
-- **Date-seeded deterministic puzzle generation** — the same date always produces the same puzzle, so every player sees the same daily challenge.
+- **Date-seeded deterministic generation** — the same calendar date always produces the same puzzle, so every player sees the same daily challenge.
 - **Three difficulty tiers** — Easy (4×4, 3 rules, 5 mistakes), Medium (5×5, 4 rules, 3 mistakes), Hard (6×6, 5 rules, 2 mistakes).
 - **Progressive hint system** — four levels of hints (rule reminders → row/column guidance → logical deductions → direct cell reveals), unlocked adaptively based on mistakes.
 - **Streak counter with heatmap** — tracks consecutive daily solves, total stats, and renders a GitHub-style calendar heatmap.
-- **Offline-first PWA** — service worker precaches all assets; IndexedDB persists streak data across sessions.
-- **Modular core engine** — puzzle generation, validation, hints, and streak logic are fully isolated in `@gridstreak/core` and can be used in any host app (React, Vue, Svelte, vanilla JS).
+- **Offline-first PWA** — Workbox precaches all assets; IndexedDB persists streak data across sessions; works fully offline.
+- **Modular core engine** — puzzle generation, validation, hints, and streak logic are fully isolated in `@gridstreak/core` and can be imported into any host app (React, Vue, Svelte, vanilla JS).
 
 ## Stack
 
@@ -41,7 +57,7 @@ npm install
 npm run dev
 ```
 
-Starts the Vite dev server on `http://localhost:5173`. Hot-reload is enabled.
+Starts the Vite dev server on `http://localhost:5173` with hot-reload.
 
 ### Build
 
@@ -91,7 +107,7 @@ Runs all Vitest suites (core engine + React components). Use `npm run test:watch
 │   │   ├── RuleCards.tsx       ← Rule display with pass/fail indicators
 │   │   ├── HintButton.tsx      ← Hint request button with state display
 │   │   └── HeatmapModal.tsx    ← Calendar heatmap + statistics overlay
-│   └── core/                   ← (legacy, mirrors core package)
+│   └── core/                   ← (legacy mirror of core package)
 │
 ├── vite.config.ts              ← Vite + React + PWA plugins
 ├── tsconfig.json               ← Path aliases (@gridstreak/core)
@@ -99,11 +115,9 @@ Runs all Vitest suites (core engine + React components). Use `npm run test:watch
 └── package.json                ← Root workspace manifest
 ```
 
-### Core Engine (`@gridstreak/core`)
+## Core Engine API
 
-The core engine is a framework-agnostic library. It has **no UI dependencies** and can be imported into any JavaScript project.
-
-#### Public API
+The core engine is a framework-agnostic library with **no UI dependencies**. Import it from any JavaScript project:
 
 ```typescript
 import {
@@ -184,7 +198,7 @@ import {
 } from '@gridstreak/core';
 ```
 
-#### Difficulty Configuration
+### Difficulty Configuration
 
 ```typescript
 const DIFFICULTY_CONFIGS: Record<Difficulty, DifficultyConfig> = {
@@ -194,7 +208,7 @@ const DIFFICULTY_CONFIGS: Record<Difficulty, DifficultyConfig> = {
 };
 ```
 
-#### Rule Types
+### Rule Types
 
 | Type | Description |
 |---|---|
@@ -209,8 +223,6 @@ const DIFFICULTY_CONFIGS: Record<Difficulty, DifficultyConfig> = {
 The core engine is designed to be used as a standalone package in any host application. Follow these steps to integrate `@gridstreak/core` into a new or existing project.
 
 ### Step 1 — Install the core package
-
-If you are building a new project, install the core package as a dependency:
 
 ```bash
 # From the GridStreak monorepo root, after building the core package:
