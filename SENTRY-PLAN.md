@@ -25,7 +25,7 @@ TypeScript, Vite, React, Tailwind CSS, Vitest, idb, @vitejs/plugin-pwa
 The core puzzle generation, validation, hint system, and streak logic are extracted into a standalone `@gridstreak/core` package with a clean public API. To use as a plugin, import the engine in any host app (React, Vue, or vanilla JS), instantiate it with a date string, and subscribe to state updates via a simple observer pattern. The UI package is decoupled and can be swapped or omitted entirely.
 
 ## Steps
-- [ ] 1. Scaffold Vite + React + TypeScript project, install Tailwind, PWA, Vitest, and idb, then verify setup with `npm test`.
+- [x] 1. Scaffold Vite + React + TypeScript project, install Tailwind, PWA, Vitest, and idb, then verify setup with `npm test`.
 - [ ] 2. Define TypeScript interfaces for Grid, Rule, Puzzle, and GameState in `src/core/types.ts`.
 - [ ] 3. Implement a seeded PRNG and date-based puzzle generator in `src/core/generator.ts`, verified by `npm test`.
 - [ ] 4. Build the validation engine in `src/core/validator.ts` that checks moves against rules and solution, verified by `npm test`.

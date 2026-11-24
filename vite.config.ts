@@ -7,7 +7,6 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      filename: 'sw.js',
       manifest: {
         name: 'GridStreak',
         short_name: 'GridStreak',
