@@ -35,4 +35,4 @@ The core puzzle generation, validation, hint system, and streak logic are extrac
 - [x] 8. Configure the PWA service worker for offline caching and background sync, verified by `npm run build && ls dist/sw.js`.
 - [x] 9. Refactor the core engine into a standalone `@gridstreak/core` package with explicit barrel exports, verified by `npm test` in the package.
 - [x] 10. Update the main app to import from `@gridstreak/core` instead of local files, then verify functionality with `npm run dev`.
-- [ ] 11. Write the final `README.md` containing run instructions, feature breakdown, and step-by-step plugin conversion guide, verified by `cat README.md`.
+- [x] 11. Write the final `README.md` containing run instructions, feature breakdown, and step-by-step plugin conversion guide, verified by `cat README.md`.
