@@ -5,7 +5,7 @@
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "skipLibCheck": true,
-    "moduleResolution": "bundler",
+    "moduleResolution": "node",
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "moduleDetection": "force",
@@ -16,9 +16,10 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
     "paths": {
-      "@gridstreak/core": ["./packages/gridstreak-core/src/index.ts"],
-      "@gridstreak/core/*": ["./packages/gridstreak-core/src/*"]
+      "@gridstreak/core": ["packages/gridstreak-core/src/index.ts"],
+      "@gridstreak/core/*": ["packages/gridstreak-core/src/*"]
     }
   },
   "include": ["src"]
